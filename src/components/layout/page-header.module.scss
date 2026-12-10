@@ -1,0 +1,45 @@
+@use "tokens" as t;
+@use "breakpoints" as bp;
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$space-4;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: t.$space-6;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-2;
+  max-width: 640px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: t.$color-accent;
+}
+
+.title {
+  font-size: 30px;
+
+  @include bp.up("md") {
+    font-size: 36px;
+  }
+}
+
+.description {
+  color: t.$color-text-muted;
+  font-size: 15px;
+}
+
+.actions {
+  display: flex;
+  gap: t.$space-2;
+  flex-wrap: wrap;
+}

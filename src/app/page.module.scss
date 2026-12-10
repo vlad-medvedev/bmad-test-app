@@ -1,0 +1,213 @@
+@use "tokens" as t;
+@use "breakpoints" as bp;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-7;
+  padding-top: t.$space-7;
+}
+
+.hero {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-4;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: t.$color-accent;
+}
+
+.title {
+  font-size: clamp(30px, 5vw, 52px);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.lead {
+  font-size: 16px;
+  color: t.$color-text-muted;
+  max-width: 640px;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$space-3;
+  margin-top: t.$space-2;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  height: 46px;
+  padding-inline: 22px;
+  border-radius: t.$radius-sm;
+  font-size: 15px;
+  font-weight: 600;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.primaryCta {
+  background: t.$color-accent;
+  color: #fff;
+  box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.6);
+
+  &:hover {
+    background: t.$color-accent-hover;
+  }
+}
+
+.secondaryCta {
+  background: t.$color-surface;
+  border: 1px solid t.$color-border-strong;
+  color: t.$color-text;
+
+  &:hover {
+    border-color: t.$color-accent;
+    color: t.$color-accent;
+  }
+}
+
+.sectionTitle {
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: t.$color-text-muted;
+  margin-bottom: t.$space-4;
+}
+
+.stackGrid {
+  display: grid;
+  gap: t.$space-3;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.stackCard {
+  background: t.$color-surface;
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-md;
+  padding: t.$space-4;
+  box-shadow: t.$shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tag {
+  align-self: flex-start;
+  font-family: t.$font-mono;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: t.$color-accent;
+  background: t.$color-accent-soft;
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+
+.stackName {
+  font-size: 16px;
+  font-weight: 620;
+}
+
+.stackRole {
+  font-size: 13px;
+  color: t.$color-text-muted;
+}
+
+.routeGrid {
+  display: grid;
+  gap: t.$space-3;
+
+  @include bp.up("md") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.routeCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: t.$space-5;
+  background: t.$color-surface;
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-md;
+  box-shadow: t.$shadow-sm;
+  transition:
+    border-color 0.15s ease,
+    translate 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: #c7ccf8;
+    translate: 0 -2px;
+    box-shadow: t.$shadow-md;
+  }
+}
+
+.routeTitle {
+  font-size: 18px;
+  font-weight: 640;
+}
+
+.routeText {
+  font-size: 13.5px;
+  color: t.$color-text-muted;
+  padding-right: 24px;
+}
+
+.routeArrow {
+  position: absolute;
+  right: t.$space-5;
+  top: t.$space-5;
+  color: t.$color-accent;
+  font-size: 18px;
+}
+
+.bmadBand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$space-4;
+  align-items: center;
+  justify-content: space-between;
+  padding: t.$space-5;
+  border-radius: t.$radius-lg;
+  border: 1px solid #d9dcf5;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(99, 102, 241, 0.12), transparent 55%),
+    t.$color-surface;
+}
+
+.bmadTitle {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.bmadText {
+  font-size: 14px;
+  color: t.$color-text-muted;
+  max-width: 620px;
+}
+
+.bmadCmd {
+  font-family: t.$font-mono;
+  font-size: 12.5px;
+  padding: 8px 12px;
+  border-radius: t.$radius-sm;
+  background: #111827;
+  color: #d7dbff;
+  white-space: nowrap;
+}

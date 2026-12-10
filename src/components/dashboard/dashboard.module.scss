@@ -1,0 +1,231 @@
+@use "tokens" as t;
+@use "breakpoints" as bp;
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: t.$space-3;
+
+  @include bp.up("md") {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.statCard {
+  background: t.$color-surface;
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-md;
+  padding: t.$space-4;
+  box-shadow: t.$shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: t.$color-text-muted;
+}
+
+.statValue {
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.statHint {
+  font-size: 12px;
+  color: t.$color-text-muted;
+  opacity: 0.8;
+}
+
+.progressCard {
+  margin-top: t.$space-3;
+  background: t.$color-surface;
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-md;
+  padding: t.$space-4;
+  box-shadow: t.$shadow-sm;
+}
+
+.progressHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: t.$color-text-muted;
+  margin-bottom: t.$space-2;
+
+  strong {
+    font-size: 16px;
+    color: t.$color-text;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.progressTrack {
+  height: 8px;
+  border-radius: t.$radius-pill;
+  background: #eceef5;
+  overflow: hidden;
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6366f1, #22b07d);
+  transition: width 0.4s ease;
+}
+
+.chartCard {
+  background: t.$color-surface;
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-md;
+  padding: t.$space-4;
+  box-shadow: t.$shadow-sm;
+}
+
+.chartSkeleton {
+  min-height: 210px;
+  background: linear-gradient(90deg, #eef0f6 25%, #f7f8fc 37%, #eef0f6 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+
+.chartHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$space-2;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: t.$space-3;
+}
+
+.chartTitle {
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.legend {
+  display: flex;
+  gap: t.$space-3;
+  font-size: 12px;
+  color: t.$color-text-muted;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  i {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+  }
+}
+
+.legendCreated {
+  background: #6366f1;
+}
+
+.legendClosed {
+  background: #22b07d;
+}
+
+.chart {
+  width: 100%;
+  height: auto;
+}
+
+.barCreated {
+  fill: #6366f1;
+}
+
+.barClosed {
+  fill: #22b07d;
+}
+
+.axisLabel {
+  font-size: 10px;
+  fill: #8b93a7;
+  font-family: t.$font-sans;
+}
+
+.recentCard {
+  background: t.$color-surface;
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-md;
+  padding: t.$space-4;
+  box-shadow: t.$shadow-sm;
+}
+
+.recentHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: t.$space-3;
+  margin-bottom: t.$space-2;
+}
+
+.link {
+  font-size: 13px;
+  color: t.$color-accent;
+  font-weight: 550;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.recentList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.recentItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.$space-3;
+  padding-block: 10px;
+  border-bottom: 1px solid t.$color-border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.recentTitle {
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recentMuted {
+  font-size: 13px;
+  color: t.$color-text-muted;
+  padding-block: t.$space-3;
+}
+
+.error {
+  color: t.$color-danger;
+  font-size: 13px;
+}

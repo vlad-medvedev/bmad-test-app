@@ -1,0 +1,18 @@
+@use "sass:map";
+
+$breakpoints: (
+  "sm": 640px,
+  "md": 900px,
+  "lg": 1200px,
+);
+
+// @include up("md") { ... } — mobile-first
+@mixin up($name) {
+  $bp: map.get($breakpoints, $name);
+  @if $bp == null {
+    @error "Неизвестный брейкпоинт: #{$name}. Доступны: #{map.keys($breakpoints)}";
+  }
+  @media (min-width: $bp) {
+    @content;
+  }
+}

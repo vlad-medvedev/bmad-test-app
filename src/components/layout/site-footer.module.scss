@@ -1,0 +1,22 @@
+@use "tokens" as t;
+
+.footer {
+  margin-top: t.$space-8;
+  border-top: 1px solid t.$color-border;
+  padding-block: t.$space-5;
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$space-2 t.$space-4;
+  align-items: baseline;
+  justify-content: space-between;
+  color: t.$color-text-muted;
+  font-size: 13px;
+}
+
+.note {
+  color: t.$color-text-muted;
+  opacity: 0.8;
+}

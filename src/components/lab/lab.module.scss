@@ -1,0 +1,107 @@
+@use "tokens" as t;
+@use "breakpoints" as bp;
+
+.demoCard {
+  background: t.$color-surface;
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-md;
+  padding: t.$space-5;
+  box-shadow: t.$shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-4;
+}
+
+.demoHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: t.$space-3;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.demoTitle {
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.demoText {
+  font-size: 13.5px;
+  color: t.$color-text-muted;
+  max-width: 560px;
+}
+
+.metric {
+  font-family: t.$font-mono;
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: t.$radius-pill;
+  background: t.$color-success-soft;
+  color: t.$color-success;
+  white-space: nowrap;
+}
+
+.demoPlaceholder {
+  display: flex;
+  flex-direction: column;
+  gap: t.$space-2;
+  align-items: flex-start;
+  padding: t.$space-4;
+  border: 1px dashed t.$color-border-strong;
+  border-radius: t.$radius-sm;
+  background: t.$color-surface-muted;
+}
+
+.demoHint {
+  font-size: 12.5px;
+  color: t.$color-text-muted;
+}
+
+.demoError {
+  font-size: 13px;
+  color: t.$color-danger;
+}
+
+.grid {
+  display: grid;
+  gap: t.$space-3;
+  padding-top: t.$space-5;
+
+  @include bp.up("md") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.card {
+  padding: t.$space-4;
+  background: t.$color-surface;
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-md;
+  box-shadow: t.$shadow-sm;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardTitle {
+  font-size: 15px;
+  font-weight: 620;
+}
+
+.cardText {
+  font-size: 13px;
+  color: t.$color-text-muted;
+}
+
+.codeLine {
+  margin-top: auto;
+  padding-top: t.$space-2;
+  font-family: t.$font-mono;
+  font-size: 11.5px;
+  color: #3b4256;
+  background: #f6f7fb;
+  border-radius: 6px;
+  padding: 6px 8px;
+  overflow-x: auto;
+  white-space: nowrap;
+}

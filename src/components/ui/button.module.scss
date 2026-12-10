@@ -1,0 +1,100 @@
+@use "tokens" as t;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: t.$radius-sm;
+  font-weight: 550;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.05s ease;
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.md {
+  height: 40px;
+  padding-inline: 16px;
+  font-size: 14px;
+}
+
+.sm {
+  height: 32px;
+  padding-inline: 12px;
+  font-size: 13px;
+}
+
+.primary {
+  background: t.$color-accent;
+  color: #fff;
+  box-shadow: t.$shadow-sm;
+
+  &:hover:not(:disabled) {
+    background: t.$color-accent-hover;
+  }
+}
+
+.secondary {
+  background: t.$color-surface;
+  border-color: t.$color-border-strong;
+  color: t.$color-text;
+
+  &:hover:not(:disabled) {
+    border-color: t.$color-accent;
+    color: t.$color-accent;
+  }
+}
+
+.ghost {
+  background: transparent;
+  color: t.$color-text-muted;
+
+  &:hover:not(:disabled) {
+    background: rgba(16, 24, 40, 0.05);
+    color: t.$color-text;
+  }
+}
+
+.danger {
+  background: transparent;
+  border-color: transparent;
+  color: t.$color-danger;
+  padding: 4px 8px;
+  height: auto;
+
+  &:hover:not(:disabled) {
+    background: t.$color-danger-soft;
+  }
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
+}

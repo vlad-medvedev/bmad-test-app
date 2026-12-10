@@ -1,0 +1,105 @@
+@use "tokens" as t;
+@use "breakpoints" as bp;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(244, 245, 250, 0.82);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid t.$color-border;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: t.$space-4;
+  min-height: 64px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: t.$space-3;
+  flex-shrink: 0;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #6366f1, #4338ca);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: t.$shadow-sm;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+
+  small {
+    font-weight: 450;
+    font-size: 11px;
+    color: t.$color-text-muted;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+}
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: t.$space-1;
+  margin-left: auto;
+
+  @include bp.up("md") {
+    display: flex;
+  }
+}
+
+.link {
+  padding: 8px 12px;
+  border-radius: t.$radius-sm;
+  font-size: 14px;
+  font-weight: 500;
+  color: t.$color-text-muted;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+
+  &:hover {
+    color: t.$color-text;
+    background: rgba(79, 70, 229, 0.06);
+  }
+
+  &[aria-current="page"] {
+    color: t.$color-accent;
+    background: t.$color-accent-soft;
+    font-weight: 600;
+  }
+}
+
+.stackTag {
+  display: none;
+  padding: 5px 10px;
+  border: 1px solid t.$color-border;
+  border-radius: t.$radius-pill;
+  background: t.$color-surface;
+  color: t.$color-text-muted;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  @include bp.up("lg") {
+    display: inline-block;
+  }
+}
