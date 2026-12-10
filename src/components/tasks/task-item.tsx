@@ -84,8 +84,9 @@ export function TaskItem({
 
       <div className={styles.itemAside}>
         <Button
-          variant="danger"
+          variant="ghost"
           size="sm"
+          className={styles.deleteButton}
           onClick={() => onDelete(task.id)}
           isLoading={isDeleting}
           aria-label={`Удалить задачу «${task.title}»`}

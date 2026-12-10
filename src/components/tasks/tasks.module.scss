@@ -305,6 +305,16 @@
   align-self: start;
 }
 
+.deleteButton {
+  color: t.$color-text-muted;
+  font-weight: 500;
+
+  &:hover:not(:disabled) {
+    color: t.$color-danger;
+    background: t.$color-danger-soft;
+  }
+}
+
 .empty {
   display: grid;
  place-items: center;
