@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button";
 import type { Task, TaskStatus } from "@/types/task";
 import { PriorityBadge, StatusBadge } from "./task-badges";
+import { TaskFeedback } from "./task-feedback";
 import styles from "./tasks.module.scss";
 
 const nextStatus: Record<TaskStatus, TaskStatus> = {
@@ -23,6 +24,10 @@ interface TaskItemProps {
   onDelete: (id: string) => void;
   isUpdating: boolean;
   isDeleting: boolean;
+  /** Текст ошибки мутации этой задачи; откат делает хук (AD-3). */
+  errorMessage?: string;
+  onRetry?: () => void;
+  onRetryDelete?: () => void;
 }
 
 export function TaskItem({
@@ -31,6 +36,9 @@ export function TaskItem({
   onDelete,
   isUpdating,
   isDeleting,
+  errorMessage,
+  onRetry,
+  onRetryDelete,
 }: TaskItemProps) {
   const isDone = task.status === "done";
 
@@ -80,6 +88,9 @@ export function TaskItem({
             </span>
           ))}
         </div>
+        {errorMessage && (
+          <TaskFeedback onRetry={onRetry ?? onRetryDelete}>{errorMessage}</TaskFeedback>
+        )}
       </div>
 
       <div className={styles.itemAside}>

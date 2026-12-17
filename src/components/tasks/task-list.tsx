@@ -1,6 +1,7 @@
 "use client";
 
 import type { Task, TaskStatus } from "@/types/task";
+import type { TaskFeedbackMap } from "./task-board";
 import { TaskItem } from "./task-item";
 import styles from "./tasks.module.scss";
 
@@ -11,8 +12,12 @@ interface TaskListProps {
   errorMessage?: string;
   updatingId?: string;
   deletingId?: string;
+  /** Ошибки мутаций по id задачи — тексты приходят из ApiError (AD-4). */
+  feedback?: TaskFeedbackMap;
   onStatusChange: (id: string, status: TaskStatus) => void;
   onDelete: (id: string) => void;
+  onRetryStatus: (id: string) => void;
+  onRetryDelete: (id: string) => void;
 }
 
 export function TaskList({
@@ -22,8 +27,11 @@ export function TaskList({
   errorMessage,
   updatingId,
   deletingId,
+  feedback,
   onStatusChange,
   onDelete,
+  onRetryStatus,
+  onRetryDelete,
 }: TaskListProps) {
   if (isPending) {
     return (
@@ -63,6 +71,9 @@ export function TaskList({
           onDelete={onDelete}
           isUpdating={updatingId === task.id}
           isDeleting={deletingId === task.id}
+          errorMessage={feedback?.[task.id]}
+          onRetry={() => onRetryStatus(task.id)}
+          onRetryDelete={() => onRetryDelete(task.id)}
         />
       ))}
     </ul>

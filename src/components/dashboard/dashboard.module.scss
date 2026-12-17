@@ -229,3 +229,18 @@
   color: t.$color-danger;
   font-size: 13px;
 }
+
+/* AD-4: у дашборда собственная форма ошибки, без переиспользования tasks/feedback. */
+.dashboardError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.$space-2;
+  padding: t.$space-3;
+  border: 1px solid #f7d6d3;
+  border-radius: t.$radius-md;
+  background: t.$color-danger-soft;
+  color: t.$color-danger;
+  font-size: 13px;
+}

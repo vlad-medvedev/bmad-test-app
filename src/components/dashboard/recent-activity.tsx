@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useTasks } from "@/lib/query/tasks";
 import { StatusBadge } from "@/components/tasks/task-badges";
+import { DashboardError } from "./dashboard-error";
 import styles from "./dashboard.module.scss";
 
 export function RecentActivity() {
-  const { data, isPending, isError } = useTasks({ limit: 4, sort: "newest" });
+  const { data, isPending, isError, refetch, error } = useTasks({ limit: 4, sort: "newest" });
 
   return (
     <section className={styles.recentCard} aria-label="Последние задачи">
@@ -18,7 +19,12 @@ export function RecentActivity() {
       </header>
 
       {isPending && <p className={styles.recentMuted}>Загружаем…</p>}
-      {isError && <p className={styles.error}>Список недоступен.</p>}
+
+      {isError && (
+        <DashboardError onRetry={() => void refetch()}>
+          {error instanceof Error ? error.message : "Список недоступен"}
+        </DashboardError>
+      )}
 
       {data && data.items.length === 0 && (
         <p className={styles.recentMuted}>Задач пока нет.</p>

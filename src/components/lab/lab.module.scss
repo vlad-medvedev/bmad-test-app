@@ -105,3 +105,12 @@
   overflow-x: auto;
   white-space: nowrap;
 }
+
+/* FR-7: путь к файлу — чтобы приём можно было сверить с репозиторием. */
+.cardFile {
+  margin-top: 4px;
+  font-family: t.$font-mono;
+  font-size: 11px;
+  color: t.$color-text-muted;
+  overflow-wrap: anywhere;
+}

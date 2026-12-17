@@ -5,7 +5,7 @@ import { RootStore } from "@/stores/root-store";
 import { StoreProvider } from "@/stores/store-provider";
 import { TaskFilters } from "./task-filters";
 
-function renderFilters(resultCount = 10) {
+function renderFilters(resultCount?: number) {
   const store = new RootStore();
 
   render(
@@ -23,9 +23,19 @@ describe("TaskFilters", () => {
     expect(screen.getByText("7")).toBeInTheDocument();
   });
 
+  it("показывает «—», пока первого ответа нет", () => {
+    renderFilters(undefined);
+    expect(screen.getByText("—")).toBeInTheDocument();
+  });
+
+  it("показывает 0, когда сервер вернул пустой список", () => {
+    renderFilters(0);
+    expect(screen.getByText("0")).toBeInTheDocument();
+  });
+
   it("пишет поисковый запрос в стор", async () => {
     const user = userEvent.setup();
-    const store = renderFilters();
+    const store = renderFilters(10);
 
     await user.type(screen.getByRole("searchbox", { name: "Поиск задач" }), "next");
 
@@ -34,7 +44,7 @@ describe("TaskFilters", () => {
 
   it("переключает статус кнопками-сегментами", async () => {
     const user = userEvent.setup();
-    const store = renderFilters();
+    const store = renderFilters(10);
 
     const inProgress = screen.getByRole("button", { name: "В работе" });
     await user.click(inProgress);
@@ -45,7 +55,7 @@ describe("TaskFilters", () => {
 
   it("кнопка сброса появляется только при активных фильтрах", async () => {
     const user = userEvent.setup();
-    const store = renderFilters();
+    const store = renderFilters(10);
 
     expect(screen.queryByRole("button", { name: "Сбросить" })).not.toBeInTheDocument();
 

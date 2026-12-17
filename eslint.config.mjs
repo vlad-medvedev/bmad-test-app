@@ -12,7 +12,19 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Сгенерированные отчёты покрытия (артефакт, не исходники):
+    "coverage/**",
+    // storybook-static — сборочный артефакт Storybook
+    "storybook-static/**",
   ]),
+  {
+    // `.d.ts`-стабы (например, временная замена типов Storybook):
+    // параметры типа в них нужны для совместимости сигнатур, но не читаются.
+    files: ["**/*.d.ts"],
+    rules: {
+      "@typescript-eslint/no-unused-vars": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

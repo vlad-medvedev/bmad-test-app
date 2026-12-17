@@ -1,6 +1,7 @@
 "use client";
 
 import { useTaskStats } from "@/lib/query/tasks";
+import { DashboardError } from "./dashboard-error";
 import styles from "./dashboard.module.scss";
 
 /**
@@ -8,7 +9,21 @@ import styles from "./dashboard.module.scss";
  * Данные берёт из того же кэша React Query, что и карточки статистики.
  */
 export function ActivityChart() {
-  const { data, isPending } = useTaskStats();
+  const { data, isPending, isError, refetch, error } = useTaskStats();
+
+  // FR-6: при ошибке график говорит об этом, а не висит скелетоном.
+  if (isError) {
+    return (
+      <section className={styles.chartCard} aria-label="Активность за семь дней">
+        <header className={styles.chartHead}>
+          <h2 className={styles.chartTitle}>Активность за 7 дней</h2>
+        </header>
+        <DashboardError onRetry={() => void refetch()}>
+          {error instanceof Error ? error.message : "График недоступен"}
+        </DashboardError>
+      </section>
+    );
+  }
 
   if (isPending || !data) {
     return <div className={`${styles.chartCard} ${styles.chartSkeleton}`} aria-hidden="true" />;

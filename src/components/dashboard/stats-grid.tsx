@@ -1,6 +1,7 @@
 "use client";
 
 import { useTaskStats } from "@/lib/query/tasks";
+import { DashboardError } from "./dashboard-error";
 import styles from "./dashboard.module.scss";
 
 const cards = [
@@ -11,13 +12,13 @@ const cards = [
 ] as const;
 
 export function StatsGrid() {
-  const { data, isPending, isError } = useTaskStats();
+  const { data, isPending, isError, refetch, error } = useTaskStats();
 
   if (isError) {
     return (
-      <p className={styles.error} role="alert">
-        Статистика недоступна — проверьте /api/stats.
-      </p>
+      <DashboardError onRetry={() => void refetch()}>
+        {error instanceof Error ? error.message : "Статистика недоступна"}
+      </DashboardError>
     );
   }
 
@@ -27,8 +28,9 @@ export function StatsGrid() {
         {cards.map((card) => (
           <article key={card.key} className={styles.statCard}>
             <p className={styles.statLabel}>{card.label}</p>
+            {/* FR-5: до ответа «—», после — значение из ответа (в т.ч. честный 0). */}
             <p className={styles.statValue}>
-              {isPending ? "—" : data?.[card.key] ?? 0}
+              {isPending || !data ? "—" : (data[card.key] ?? 0)}
             </p>
             <p className={styles.statHint}>{card.hint}</p>
           </article>
@@ -38,7 +40,7 @@ export function StatsGrid() {
       <div className={styles.progressCard}>
         <div className={styles.progressHead}>
           <span>Прогресс спринта</span>
-          <strong>{isPending ? "…" : `${data?.completionRate ?? 0}%`}</strong>
+          <strong>{isPending || !data ? "…" : `${data.completionRate}%`}</strong>
         </div>
         <div
           className={styles.progressTrack}
@@ -46,6 +48,7 @@ export function StatsGrid() {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={data?.completionRate ?? 0}
+          aria-valuetext={data ? `${data.completionRate}% задач выполнено` : "загружается"}
           aria-label="Доля выполненных задач"
         >
           <span

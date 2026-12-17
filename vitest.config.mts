@@ -27,6 +27,8 @@ export default defineConfig({
     pool: "threads",
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    // Сгенерированный HTML отчёта покрытия не относится к коду проекта.
+    exclude: ["node_modules/**", ".next/**", "coverage/**"],
     restoreMocks: true,
     coverage: {
       provider: "v8",
@@ -39,6 +41,11 @@ export default defineConfig({
         "src/app/api/**",
         "src/server/**",
       ],
+      // AD-8: порог — часть сборки, а не отчёт. Пока реальное покрытие ниже,
+      // `npm run test:coverage` падает, и каждая история обязана его держать.
+      thresholds: {
+        lines: 70,
+      },
     },
   },
 });

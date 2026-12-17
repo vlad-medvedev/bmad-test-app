@@ -40,8 +40,26 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# ��������� ������ npm (��������������� ���)
+# локальный конфиг npm (машинозависимый кэш)
 /.npmrc
 
-# BMAD-��������� �������
+# BMAD-локальные заметки
 /_bmad-output/local-notes/
+
+# Node-обвязка BMAD: копия скриптов и локальный конфиг
+# (нужна только для запуска навыков на этой машине)
+/_bmad/
+
+# Снапшоты рендера навыков и рабочий каталог рендера
+/.bmad-render*/
+/_bmad-build-render/
+
+# Локальные каталоги IDE
+/.gigaide/
+/.idea/
+
+# Артефакты сборки Storybook
+/storybook-static/
+
+# Артефакты анализатора бандла (npm run analyze:report)
+/.next/diagnostics/

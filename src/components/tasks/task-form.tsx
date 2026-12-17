@@ -6,7 +6,7 @@ import { useCreateTask } from "@/lib/query/tasks";
 import { PRIORITIES, PRIORITY_LABELS, type TaskPriority } from "@/types/task";
 import styles from "./tasks.module.scss";
 
-export function TaskForm() {
+export function TaskForm({ onCreated }: { onCreated?: () => void } = {}) {
   const createTask = useCreateTask();
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -49,6 +49,8 @@ export function TaskForm() {
       setTags("");
       setPriority("medium");
       setJustCreated(true);
+      // Родитель решает, что показывать: список обновился или задача за фильтрами.
+      onCreated?.();
     } catch {
       // текст ошибки берём из createTask.error ниже
     }

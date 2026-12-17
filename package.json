@@ -11,7 +11,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "analyze": "cross-env ANALYZE=true next build"
+    "analyze": "next analyze",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "analyze:report": "next analyze --output"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",
@@ -22,7 +25,6 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@next/bundle-analyzer": "^16.5.1",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
@@ -31,13 +33,14 @@
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
-    "cross-env": "^10.1.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "jsdom": "^31.1.0",
     "sass": "^1.109.0",
     "typescript": "^5",
     "vite": "^8.4.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "storybook": "^10.6.0",
+    "@storybook/react-vite": "^10.6.0"
   }
 }

@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import styles from "./tasks.module.scss";
 
 interface TaskFiltersProps {
-  resultCount: number;
+  /** `undefined` пока первого ответа ещё нет — тогда счётчик показывает «—». */
+  resultCount: number | undefined;
   isFetching: boolean;
 }
 
@@ -123,8 +124,9 @@ export const TaskFilters = observer(function TaskFilters({
       </div>
 
       <div className={styles.filterMeta}>
-        <span>
-          Найдено: <strong>{resultCount}</strong>
+        {/* FR-3: до первого ответа «—», после — total из ответа, а не длина items. */}
+        <span aria-live="polite">
+          Найдено: <strong>{resultCount ?? "—"}</strong>
         </span>
         {isFetching && (
           <span className={styles.fetching}>

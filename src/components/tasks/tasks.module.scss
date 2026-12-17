@@ -419,6 +419,63 @@
   color: t.$color-success;
 }
 
+/* AD-4: локальная обратная связь экрана задач — ошибка мутации и подтверждения. */
+.feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: t.$space-2;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.feedbackError {
+  color: t.$color-danger;
+}
+
+.feedbackSuccess {
+  color: t.$color-success;
+}
+
+/* FR-4: подтверждение удаления. Не UI-примитив — висит только над экраном задач. */
+.confirmBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: t.$space-4;
+  background: rgba(22, 28, 45, 0.38);
+}
+
+.confirmDialog {
+  width: min(420px, 100%);
+  display: grid;
+  gap: t.$space-2;
+  padding: t.$space-5;
+  border-radius: t.$radius-md;
+  background: t.$color-surface;
+  box-shadow: 0 18px 48px rgba(22, 28, 45, 0.22);
+}
+
+.confirmTitle {
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.confirmText {
+  font-size: 13px;
+  color: t.$color-text-muted;
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: t.$space-2;
+  padding-top: t.$space-1;
+}
+
 .formRow {
   display: grid;
   grid-template-columns: 1fr 1fr;

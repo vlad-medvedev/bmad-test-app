@@ -16,6 +16,8 @@ import type {
 
 export const taskKeys = {
   all: ["tasks"] as const,
+  /** Префикс всех списочных кэшей — единственная ручка для инвалидации и снимка. */
+  lists: () => ["tasks", "list"] as const,
   list: (query: TaskQuery) => ["tasks", "list", query] as const,
   stats: ["tasks", "stats"] as const,
 };
@@ -57,11 +59,12 @@ export function useUpdateTask() {
     // а при ошибке кэш откатывается к снимку.
     onMutate: async ({ id, patch }) => {
       await queryClient.cancelQueries({ queryKey: taskKeys.all });
+      // AD-3: снимок — только по ключам, которые отдаёт taskKeys.lists().
       const previous = queryClient.getQueriesData<TaskListResponse>({
-        queryKey: ["tasks", "list"],
+        queryKey: taskKeys.lists(),
       });
 
-      queryClient.setQueriesData<TaskListResponse>({ queryKey: ["tasks", "list"] }, (old) =>
+      queryClient.setQueriesData<TaskListResponse>({ queryKey: taskKeys.lists() }, (old) =>
         old
           ? {
               ...old,
